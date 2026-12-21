@@ -1,14 +1,14 @@
 // @ts-ignore
 import vivekImg from '/vivek.png'
 // @ts-ignore
-import neeleshImg from '/neelesh.png'
+import neeleshImg from '/neelesh_new.jpg'
 // @ts-ignore
 import sofiaImg from '/sofia.png'
 // Kyler temporarily removed from the Team page; uncomment to restore.
 // // @ts-ignore
-// import kylerImg from '/kylerNEW.jpg'
+// import kylerImg from '/kyler_new.jpg'
 // @ts-ignore
-import colinImg from '/colin.png'
+import colinImg from '/colin_new.jpg'
 // @ts-ignore
 import rosenthalImg from '/rosenthal.png'
 // @ts-ignore
@@ -20,15 +20,15 @@ import gliedImg from '/glied.png'
 // @ts-ignore
 import seanImg from '/sean.jpg'
 // @ts-ignore
-import emmaImg from '/emma.jpeg'
+import emmaImg from '/emma_new.jpg'
 // @ts-ignore
-import srishtiImg from '/srishti.png'
+import srishtiImg from '/srishti_new.jpg'
 // @ts-ignore
 import hollyImg from '/holly.jpg'
 // @ts-ignore
-import leoImg from '/leo.jpg'
+import leoImg from '/leo_new.jpg'
 // @ts-ignore
-import usmanImg from '/usman.png'
+import usmanImg from '/usman_new.jpg'
 
 export interface TeamMember {
   name: string
