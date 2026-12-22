@@ -17,10 +17,10 @@ function MemberCard({ name, role, affiliation, image }: TeamMember) {
         <img
           src={image}
           alt={name}
-          className="w-28 h-28 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full object-cover mx-auto mb-5"
+          className="w-28 h-28 sm:w-36 sm:h-36 lg:w-40 lg:h-40 rounded-full object-cover mx-auto mb-5"
         />
       ) : (
-        <div className="w-28 h-28 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full bg-yale-blue/8 text-yale-blue font-bold text-2xl flex items-center justify-center mx-auto mb-5">
+        <div className="w-28 h-28 sm:w-36 sm:h-36 lg:w-40 lg:h-40 rounded-full bg-yale-blue/8 text-yale-blue font-bold text-2xl flex items-center justify-center mx-auto mb-5">
           {initials(name)}
         </div>
       )}
@@ -32,7 +32,7 @@ function MemberCard({ name, role, affiliation, image }: TeamMember) {
 }
 
 /* By default a group is 4 across on desktop and 2 on mobile, centering any leftover cards.
-   threeUp keeps the same card size but limits the row to 3 across on desktop, centered. */
+   threeUp makes a group 3 across on desktop, spread across the full content width. */
 function TeamSection({ eyebrow, title, members, tinted, threeUp }: { eyebrow: string; title: string; members: TeamMember[]; tinted?: boolean; threeUp?: boolean }) {
   return (
     <section className={`py-14 md:py-20 px-6 ${tinted ? 'bg-surface' : ''}`}>
@@ -41,11 +41,9 @@ function TeamSection({ eyebrow, title, members, tinted, threeUp }: { eyebrow: st
           <p className="label-eyebrow mb-2">{eyebrow}</p>
           <h2 className="text-[2rem] font-bold text-yale-blue tracking-tight">{title}</h2>
         </FadeIn>
-        {/* Desktop card width is (100% - 3 gaps) / 4. For threeUp the row is narrowed to exactly
-            3 of those cards plus 2 gaps (75% - 0.3125rem), so the cards match the other sections. */}
-        <StaggerContainer className={`flex flex-wrap justify-center gap-4 lg:gap-5 ${threeUp ? 'lg:max-w-[calc(75%-0.3125rem)] lg:mx-auto' : ''}`}>
+        <StaggerContainer className={`flex flex-wrap justify-center gap-4 ${threeUp ? 'lg:gap-x-10 lg:gap-y-6' : 'lg:gap-5'}`}>
           {members.map((member) => (
-            <StaggerItem key={member.name} className={`w-[calc(50%-0.5rem)] ${threeUp ? 'lg:w-[calc(33.3333%-0.8333rem)]' : 'lg:w-[calc(25%-0.9375rem)]'}`}>
+            <StaggerItem key={member.name} className={`w-[calc(50%-0.5rem)] ${threeUp ? 'lg:w-[calc(33.3333%-1.6667rem)]' : 'lg:w-[calc(25%-0.9375rem)]'}`}>
               <MemberCard {...member} />
             </StaggerItem>
           ))}
@@ -59,11 +57,11 @@ export default function Team() {
   return (
     <div className="overflow-x-hidden">
       {/* Hero */}
-      <section className="relative bg-yale-blue-deeper text-white h-[260px] sm:h-[340px] md:h-[420px] lg:h-[500px] overflow-hidden">
+      <section className="relative bg-yale-blue-deeper text-white h-[220px] sm:h-[260px] md:h-[320px] overflow-hidden">
         <img
           src={teamBannerImg}
           alt="YHCC executive board members standing together on Yale's campus"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_38%]"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_32%]"
         />
         {/* Navy wash along the bottom so the title stays legible over the photo */}
         <div className="absolute inset-0 bg-gradient-to-t from-yale-blue-deeper/85 via-yale-blue-deeper/20 via-50% to-transparent pointer-events-none" />
