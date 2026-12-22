@@ -1,7 +1,7 @@
 import { FadeIn, StaggerContainer, StaggerItem, HoverCard, BlurReveal } from '../components/animations/FadeIn'
 import { GraduationCap, Stethoscope, Globe, Microscope, Lightbulb, Target, Users, TrendingUp } from 'lucide-react'
 // @ts-ignore
-import aboutHeroImg from '/about-hero.jpg'
+import aboutHeroImg from '/about-banner.jpg'
 
 const whoWeAreCards = [
   { icon: <Lightbulb size={18} />, title: 'Cross-disciplinary teams', desc: 'STEM, econ, public health, engineering, mixed on purpose.' },
@@ -40,17 +40,18 @@ export default function About() {
   return (
     <div className="overflow-x-hidden">
       {/* ── Hero ── */}
-      <section className="relative h-[220px] sm:h-[260px] md:h-[320px] overflow-hidden">
+      <section className="relative bg-yale-blue-deeper h-[260px] sm:h-[340px] md:h-[420px] lg:h-[500px] overflow-hidden">
         <img
           src={aboutHeroImg}
-          alt="Yale University campus"
-          className="absolute inset-0 w-full h-full object-cover"
+          alt="YHCC board members talking outside on Yale's campus"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_35%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-yale-blue-deeper/95 via-yale-blue-deeper/35 to-yale-blue-deeper/10" />
+        {/* Same navy wash as the Our Team banner so the title stays legible */}
+        <div className="absolute inset-0 bg-gradient-to-t from-yale-blue-deeper/85 via-yale-blue-deeper/20 via-50% to-transparent pointer-events-none" />
         <div className="absolute inset-0 flex items-end px-6">
-          <div className="max-w-6xl mx-auto w-full pb-6 md:pb-8">
+          <div className="max-w-6xl mx-auto w-full pb-6 md:pb-10">
             <BlurReveal delay={0.1}>
-              <h1 className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] font-bold tracking-[-0.03em] text-white drop-shadow-[0_2px_12px_rgba(7,32,80,0.6)]">
+              <h1 className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.1] text-white drop-shadow-[0_2px_12px_rgba(7,32,80,0.6)]">
                 About YHCC
               </h1>
             </BlurReveal>

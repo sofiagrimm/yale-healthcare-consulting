@@ -31,9 +31,9 @@ function MemberCard({ name, role, affiliation, image }: TeamMember) {
   )
 }
 
-/* Every group uses the same card width (4 across on desktop, 2 on mobile) and
-   centers any leftover cards, so all sections line up with one another. */
-function TeamSection({ eyebrow, title, members, tinted }: { eyebrow: string; title: string; members: TeamMember[]; tinted?: boolean }) {
+/* By default a group is 4 across on desktop and 2 on mobile, centering any leftover cards.
+   threeUp keeps the same card size but limits the row to 3 across on desktop, centered. */
+function TeamSection({ eyebrow, title, members, tinted, threeUp }: { eyebrow: string; title: string; members: TeamMember[]; tinted?: boolean; threeUp?: boolean }) {
   return (
     <section className={`py-14 md:py-20 px-6 ${tinted ? 'bg-surface' : ''}`}>
       <div className="max-w-6xl mx-auto">
@@ -41,9 +41,11 @@ function TeamSection({ eyebrow, title, members, tinted }: { eyebrow: string; tit
           <p className="label-eyebrow mb-2">{eyebrow}</p>
           <h2 className="text-[2rem] font-bold text-yale-blue tracking-tight">{title}</h2>
         </FadeIn>
-        <StaggerContainer className="flex flex-wrap justify-center gap-4 lg:gap-5">
+        {/* Desktop card width is (100% - 3 gaps) / 4. For threeUp the row is narrowed to exactly
+            3 of those cards plus 2 gaps (75% - 0.3125rem), so the cards match the other sections. */}
+        <StaggerContainer className={`flex flex-wrap justify-center gap-4 lg:gap-5 ${threeUp ? 'lg:max-w-[calc(75%-0.3125rem)] lg:mx-auto' : ''}`}>
           {members.map((member) => (
-            <StaggerItem key={member.name} className="w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.9375rem)]">
+            <StaggerItem key={member.name} className={`w-[calc(50%-0.5rem)] ${threeUp ? 'lg:w-[calc(33.3333%-0.8333rem)]' : 'lg:w-[calc(25%-0.9375rem)]'}`}>
               <MemberCard {...member} />
             </StaggerItem>
           ))}
@@ -57,11 +59,11 @@ export default function Team() {
   return (
     <div className="overflow-x-hidden">
       {/* Hero */}
-      <section className="relative bg-yale-blue-deeper text-white h-[240px] sm:h-[300px] md:h-[360px] lg:h-[400px] overflow-hidden">
+      <section className="relative bg-yale-blue-deeper text-white h-[260px] sm:h-[340px] md:h-[420px] lg:h-[500px] overflow-hidden">
         <img
           src={teamBannerImg}
           alt="YHCC executive board members standing together on Yale's campus"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_28%]"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_38%]"
         />
         {/* Navy wash along the bottom so the title stays legible over the photo */}
         <div className="absolute inset-0 bg-gradient-to-t from-yale-blue-deeper/85 via-yale-blue-deeper/20 via-50% to-transparent pointer-events-none" />
@@ -75,7 +77,7 @@ export default function Team() {
       </section>
 
       <TeamSection eyebrow="Leadership" title="Executive Board" members={leadership} />
-      <TeamSection eyebrow="Board Members" title="Board" members={board} tinted />
+      <TeamSection eyebrow="Board Members" title="Board" members={board} tinted threeUp />
       <TeamSection eyebrow="Advisors" title="Board of Advisors" members={advisors} />
 
       {/* Join Section */}
