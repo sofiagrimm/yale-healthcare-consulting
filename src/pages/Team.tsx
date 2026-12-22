@@ -57,14 +57,14 @@ export default function Team() {
   return (
     <div className="overflow-x-hidden">
       {/* Hero */}
-      <section className="relative bg-yale-blue-deeper text-white h-[220px] sm:h-[260px] md:h-[320px] overflow-hidden">
+      <section className="relative bg-yale-blue-deeper text-white h-[260px] sm:h-[345px] overflow-hidden">
         <img
           src={teamBannerImg}
           alt="YHCC executive board members standing together on Yale's campus"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_32%]"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_37%]"
         />
         {/* Navy wash along the bottom so the title stays legible over the photo */}
-        <div className="absolute inset-0 bg-gradient-to-t from-yale-blue-deeper/85 via-yale-blue-deeper/20 via-50% to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-yale-blue-deeper/75 via-yale-blue-deeper/10 via-40% to-transparent pointer-events-none" />
         <div className="absolute inset-0 flex items-end px-6">
           <div className="max-w-6xl mx-auto w-full pb-6 md:pb-10">
             <BlurReveal delay={0.1}>
