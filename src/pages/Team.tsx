@@ -1,29 +1,55 @@
 import { FadeIn, StaggerContainer, StaggerItem, BlurReveal } from '../components/animations/FadeIn'
 import { Link } from 'react-router'
 import { leadership, board, advisors, TeamMember } from '../data/team'
+// @ts-ignore
+import teamBannerImg from '/team-banner.jpg'
 
 function initials(name: string) {
   return name.split(' ').map((n) => n[0]).join('')
 }
 
-function ExecCard({ name, role, affiliation, image }: TeamMember) {
+function MemberCard({ name, role, affiliation, image }: TeamMember) {
   return (
-    <div className="group w-full bg-white rounded-2xl p-6 shadow-card border border-gray-100 hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 text-center cursor-default">
+    <div className="group relative h-full overflow-hidden bg-white rounded-xl border border-gray-100 shadow-card px-4 pt-7 pb-6 sm:px-5 sm:pt-8 sm:pb-7 text-center transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1.5">
+      {/* Yale-blue rule that draws in along the bottom edge on hover */}
+      <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-yale-blue origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100" />
       {image ? (
         <img
           src={image}
           alt={name}
-          className="w-28 h-28 rounded-full object-cover mx-auto mb-3 ring-2 ring-yale-blue/10 group-hover:ring-yale-blue/30 transition-all duration-300"
+          className="w-28 h-28 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full object-cover mx-auto mb-5"
         />
       ) : (
-        <div className="w-28 h-28 rounded-full bg-yale-blue/8 text-yale-blue font-bold text-xl flex items-center justify-center mx-auto mb-3 group-hover:bg-yale-blue group-hover:text-white transition-all duration-300">
+        <div className="w-28 h-28 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full bg-yale-blue/8 text-yale-blue font-bold text-2xl flex items-center justify-center mx-auto mb-5">
           {initials(name)}
         </div>
       )}
-      <h3 className="font-bold text-yale-blue text-[13px] leading-tight tracking-tight">{name}</h3>
-      <p className="text-gray-400 text-[10.5px] mt-1 leading-tight lg:whitespace-nowrap">{role}</p>
-      {affiliation && <p className="text-gray-400 text-[10.5px] leading-tight lg:whitespace-nowrap">{affiliation}</p>}
+      <h3 className="font-semibold text-yale-blue text-[15px] sm:text-base leading-snug tracking-tight">{name}</h3>
+      <p className="text-gray-500 text-[13px] sm:text-sm mt-1 leading-snug">{role}</p>
+      {affiliation && <p className="text-gray-400 text-[12px] sm:text-[13px] mt-0.5 leading-snug">{affiliation}</p>}
     </div>
+  )
+}
+
+/* Every group uses the same card width (4 across on desktop, 2 on mobile) and
+   centers any leftover cards, so all sections line up with one another. */
+function TeamSection({ eyebrow, title, members, tinted }: { eyebrow: string; title: string; members: TeamMember[]; tinted?: boolean }) {
+  return (
+    <section className={`py-14 md:py-20 px-6 ${tinted ? 'bg-surface' : ''}`}>
+      <div className="max-w-6xl mx-auto">
+        <FadeIn className="mb-8 md:mb-10">
+          <p className="label-eyebrow mb-2">{eyebrow}</p>
+          <h2 className="text-[2rem] font-bold text-yale-blue tracking-tight">{title}</h2>
+        </FadeIn>
+        <StaggerContainer className="flex flex-wrap justify-center gap-4 lg:gap-5">
+          {members.map((member) => (
+            <StaggerItem key={member.name} className="w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.9375rem)]">
+              <MemberCard {...member} />
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+      </div>
+    </section>
   )
 }
 
@@ -31,67 +57,26 @@ export default function Team() {
   return (
     <div className="overflow-x-hidden">
       {/* Hero */}
-      <section className="relative bg-hero-gradient text-white h-[220px] sm:h-[260px] md:h-[320px] overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(255,255,255,0.06)_0%,transparent_60%)] pointer-events-none" />
+      <section className="relative bg-yale-blue-deeper text-white h-[240px] sm:h-[300px] md:h-[360px] lg:h-[400px] overflow-hidden">
+        <img
+          src={teamBannerImg}
+          alt="YHCC executive board members standing together on Yale's campus"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_28%]"
+        />
+        {/* Navy wash along the bottom so the title stays legible over the photo */}
+        <div className="absolute inset-0 bg-gradient-to-t from-yale-blue-deeper/85 via-yale-blue-deeper/20 via-50% to-transparent pointer-events-none" />
         <div className="absolute inset-0 flex items-end px-6">
-          <div className="max-w-6xl mx-auto w-full pb-6 md:pb-8">
+          <div className="max-w-6xl mx-auto w-full pb-6 md:pb-10">
             <BlurReveal delay={0.1}>
-              <h1 className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.1]">Our Team</h1>
+              <h1 className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.1] drop-shadow-[0_2px_12px_rgba(7,32,80,0.6)]">Our Team</h1>
             </BlurReveal>
           </div>
         </div>
       </section>
 
-      {/* E-Board */}
-      <section className="py-14 md:py-24 px-6">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn className="mb-10">
-            <p className="label-eyebrow mb-2">Leadership</p>
-            <h2 className="text-[2rem] font-bold text-yale-blue tracking-tight">Executive Board</h2>
-          </FadeIn>
-          <StaggerContainer className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {leadership.map((member) => (
-              <StaggerItem key={member.name}>
-                <ExecCard {...member} />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* Board */}
-      <section className="py-16 px-6 bg-surface">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn className="mb-10">
-            <p className="label-eyebrow mb-2">Board Members</p>
-            <h2 className="text-[2rem] font-bold text-yale-blue tracking-tight">Board</h2>
-          </FadeIn>
-          <StaggerContainer className="flex flex-wrap justify-center gap-4">
-            {board.map((member) => (
-              <StaggerItem key={member.name} className="w-[45%] sm:w-[30%] lg:w-[30%]">
-                <ExecCard {...member} />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* Board of Advisors */}
-      <section className="py-16 px-6">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn className="mb-10">
-            <p className="label-eyebrow mb-2">Advisors</p>
-            <h2 className="text-[2rem] font-bold text-yale-blue tracking-tight">Board of Advisors</h2>
-          </FadeIn>
-          <StaggerContainer className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {advisors.map((advisor) => (
-              <StaggerItem key={advisor.name}>
-                <ExecCard {...advisor} />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
+      <TeamSection eyebrow="Leadership" title="Executive Board" members={leadership} />
+      <TeamSection eyebrow="Board Members" title="Board" members={board} tinted />
+      <TeamSection eyebrow="Advisors" title="Board of Advisors" members={advisors} />
 
       {/* Join Section */}
       <section className="py-24 px-6 bg-surface">

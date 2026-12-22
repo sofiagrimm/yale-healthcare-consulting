@@ -5,7 +5,7 @@ import { FadeIn, StaggerContainer, StaggerItem, CountUp, BlurReveal, HoverCard, 
 // @ts-ignore
 import clientsImg from '/currentclients.png'
 // @ts-ignore
-import harknessTowerImg from '/Harkness CREDITED.jpg'
+import homeHeroImg from '/home-hero.jpg'
 
 const exploreCards = [
   {
@@ -49,19 +49,29 @@ export default function Home() {
   return (
     <div className="overflow-x-hidden">
       {/* ── Hero ── */}
-      <section className="relative bg-hero-gradient text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(255,255,255,0.06)_0%,transparent_60%)] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-        <div className="grid lg:grid-cols-[3fr_2fr]">
-          <div className="relative px-6 py-20 md:py-36 lg:pl-[max(1.5rem,calc((100vw-1152px)/2+1.5rem))] lg:pr-12 flex items-center">
-            <div className="max-w-2xl">
+      {/* Below 1280px: group photo as a full-width band on top that fades into navy, copy below.
+          1280px and up: copy on a solid navy panel at left, photo at right with a soft inner fade. */}
+      <section className="relative bg-yale-blue-deeper lg:bg-hero-gradient text-white overflow-hidden">
+        <div className="xl:grid xl:grid-cols-2 2xl:min-h-[460px]">
+          <div className="relative aspect-[16/10] sm:aspect-[2/1] max-h-[460px] w-full xl:max-h-none xl:aspect-auto xl:order-2">
+            <img
+              src={homeHeroImg}
+              alt="YHCC board members talking outside on Yale's campus"
+              className="absolute inset-0 w-full h-full object-cover object-[50%_45%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-yale-blue-deeper via-yale-blue-deeper/20 via-30% to-transparent xl:hidden pointer-events-none" />
+            <div className="hidden xl:block absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-[#0c2f5d]/80 to-transparent pointer-events-none" />
+          </div>
+
+          <div className="relative -mt-8 sm:-mt-12 xl:mt-0 xl:order-1 flex items-center px-6 pb-12 md:pb-14 xl:py-12 xl:pl-[max(1.5rem,calc((100vw-1152px)/2+1.5rem))] xl:pr-12">
+            <div className="max-w-xl">
               <BlurReveal delay={0.15}>
-                <h1 className="text-[2rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[2.5rem] xl:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.08] mb-6">
+                <h1 className="text-[2rem] sm:text-[2.5rem] md:text-[3rem] xl:text-[2.5rem] font-bold tracking-[-0.03em] leading-[1.08] mb-5">
                   Yale Healthcare<br />Consulting Collective
                 </h1>
               </BlurReveal>
               <BlurReveal delay={0.25}>
-                <p className="text-white/65 text-base md:text-lg font-normal mb-9 leading-relaxed max-w-lg">
+                <p className="text-white/80 text-base md:text-[17px] xl:text-base font-normal mb-8 leading-relaxed max-w-lg">
                   Yale Healthcare Consulting Collective (YHCC) provides a diverse array of healthcare organizations with structured pro-bono research and strategy. As a Dwight Hall member organization, community impact is our primary goal. Our deliverables end up in clients' grant applications and board presentations, and our recommendations inform strategic decisions.
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -84,18 +94,6 @@ export default function Home() {
                 </div>
               </BlurReveal>
             </div>
-          </div>
-
-          <div className="hidden lg:block relative">
-            <img
-              src={harknessTowerImg}
-              alt="Harkness Tower at Yale"
-              className="absolute inset-0 w-full h-full object-cover object-[50%_15%]"
-            />
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-yale-blue-deeper/70 to-transparent pointer-events-none" />
-            <p className="absolute bottom-3 right-4 text-[10.5px] text-white/90 tracking-wide drop-shadow-[0_1px_4px_rgba(7,32,80,0.9)]">
-              Photo by Andrew Hurley
-            </p>
           </div>
         </div>
       </section>
