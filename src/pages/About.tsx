@@ -40,11 +40,11 @@ export default function About() {
   return (
     <div className="overflow-x-hidden">
       {/* ── Hero ── */}
-      <section className="relative bg-yale-blue-deeper h-[260px] sm:h-[340px] md:h-[420px] lg:h-[500px] overflow-hidden">
+      <section className="relative bg-yale-blue-deeper h-[220px] sm:h-[260px] md:h-[320px] overflow-hidden">
         <img
           src={aboutHeroImg}
           alt="YHCC board members talking outside on Yale's campus"
-          className="absolute inset-0 w-full h-full object-cover object-[50%_35%]"
+          className="absolute inset-0 w-full h-full object-cover object-[50%_30%]"
         />
         {/* Same navy wash as the Our Team banner so the title stays legible */}
         <div className="absolute inset-0 bg-gradient-to-t from-yale-blue-deeper/85 via-yale-blue-deeper/20 via-50% to-transparent pointer-events-none" />
