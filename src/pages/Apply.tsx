@@ -1,16 +1,14 @@
 import { useState } from 'react'
 import { FadeIn, BlurReveal } from '../components/animations/FadeIn'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { ChevronDown, ChevronUp, ArrowRight } from 'lucide-react'
 
 const timeline = [
-  { label: 'Written Application Opens', date: 'Mon, 8/31' },
-  { label: 'Coffee Chats', date: '9/7 - 9/8' },
-  { label: 'Written Application Due', date: 'Sat, 9/12' },
-  { label: 'Interview Decisions Released', date: 'Tues, 9/15' },
-  { label: 'In-Person Interviews', date: '9/17 - 9/18' },
-  { label: 'Final Decisions Released', date: 'Sun, 9/20' },
-  { label: 'Deadline to Accept', date: 'Tues, 9/22' },
-  { label: 'General Orientation', date: 'Wed, 9/23' },
+  { label: 'Application Released', date: 'Mon, 12/28' },
+  { label: 'Written Application Due!', date: 'Sat, 1/9 · 5:00 PM ET' },
+  { label: 'Interview Decisions Released', date: 'Tues, 1/12' },
+  { label: 'Interviews (Zoom)', date: 'Fri, 1/15 - Mon, 1/18' },
+  { label: 'Final Decisions Released', date: 'Mon, 1/18' },
+  { label: 'Mandatory New Analyst Orientation', date: 'Tues, 1/19' },
 ]
 
 const faqs = [
@@ -101,9 +99,26 @@ export default function Apply() {
             <FadeIn className="mb-10">
               <p className="label-eyebrow mb-2">How to Apply</p>
               <h2 className="text-[1.75rem] font-bold text-yale-blue tracking-tight mb-4">Application materials</h2>
-              <p className="text-[15px] text-gray-700 leading-relaxed">
-                Applications for the fall semester are now closed. Check back in the spring!
+              <p className="text-[15px] text-gray-700 leading-relaxed mb-5">
+                Applications for the spring semester are now open!
               </p>
+              {/* Deadline + application link callout */}
+              <div className="bg-white border border-gray-100 border-l-4 border-l-yale-teal rounded-xl shadow-card px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-yale-teal mb-1">Written application due</p>
+                  <p className="text-lg sm:text-xl font-bold text-yale-blue tracking-tight leading-snug">
+                    Saturday, January 9th <span className="whitespace-nowrap">at 5:00 PM ET</span>
+                  </p>
+                </div>
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSeO0ow9DOPjqbgGOEHXRYrUXdsPcqprAtIcDIdACQtD3a7U8A/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 self-start sm:self-auto shrink-0 bg-yale-blue text-white px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-yale-blue-dark transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  Spring 2027 Application <ArrowRight size={14} />
+                </a>
+              </div>
             </FadeIn>
 
             <FadeIn className="mb-8">
